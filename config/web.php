@@ -61,6 +61,8 @@ $config = [
                 'POST api/login' => 'api/auth/login',
                 'POST api/logout' => 'api/auth/logout',
 
+                'GET api/profile' => 'api/profile/view',
+
                 // TODO: profile, tasks, habits, categories, admin users
             ],
         ],
