@@ -171,6 +171,33 @@ class TaskController extends Controller
         return $this->serializeTask($task);
     }
 
+    public function actionMark($id)
+    {
+        $task = $this->findTask((int) $id);
+        $this->assertCanAccess($task);
+
+        $changed = false;
+
+        if ($task->status !== Task::STATUS_COMPLETED) {
+            $task->status = Task::STATUS_COMPLETED;
+            $changed = true;
+        }
+
+        if (empty($task->completed_at)) {
+            $task->completed_at = date('Y-m-d H:i:s');
+            $changed = true;
+        }
+
+        if ($changed) {
+            if (!$task->save(false, ['status', 'completed_at'])) {
+                throw new ApiException(500, 'Не удалось отметить задачу выполненной');
+            }
+            $task->refresh();
+        }
+
+        return $this->serializeTask($task);
+    }
+
     public function actionDelete($id)
     {
         $task = $this->findTask((int) $id);

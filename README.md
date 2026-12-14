@@ -63,6 +63,7 @@ web/                    публичная точка входа (index.php, .ht
 | `GET` | `/api/tasks/{id}` | Bearer | 200 | Получение задачи по ID |
 | `PATCH` | `/api/tasks/{id}` | Bearer | 200 | Изменение задачи |
 | `DELETE` | `/api/tasks/{id}` | Bearer | 200 | Удаление задачи |
+| `POST` | `/api/tasks/{id}/mark` | Bearer | 200 | Отметка задачи выполненной |
 
 > Примечание: статусы успешных ответов указаны по текущей реализации API (`201` для register/login).
 
@@ -439,6 +440,35 @@ Authorization: Bearer <token>
 ```json
 {
   "message": "Задача удалена"
+}
+```
+
+**Ошибки:** `401`, `403`, `404`.
+
+---
+
+### POST `/api/tasks/{id}/mark`
+
+Отмечает задачу выполненной (`status = completed`, устанавливается `completed_at`). Повторный вызов идемпотентен. Доступ: владелец или админ.
+
+**Заголовки**
+```text
+Authorization: Bearer <token>
+```
+
+**Успешный ответ** — `200 OK` (объект задачи)
+
+```json
+{
+  "id": 6,
+  "category_id": null,
+  "title": "Задача на отметку",
+  "description": "Проверка mark",
+  "due_date": "2026-12-25 10:00:00",
+  "priority": "medium",
+  "status": "completed",
+  "created_at": "2026-12-14 18:30:33",
+  "completed_at": "2026-12-14 15:30:33"
 }
 ```
 

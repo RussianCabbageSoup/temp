@@ -17,6 +17,7 @@
 - `GET /api/tasks/{id}`
 - `PATCH /api/tasks/{id}`
 - `DELETE /api/tasks/{id}`
+- `POST /api/tasks/{id}/mark`
 
 ## Файлы
 

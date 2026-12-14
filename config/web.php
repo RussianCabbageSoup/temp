@@ -75,8 +75,9 @@ $config = [
                 'GET api/tasks/<id:\d+>' => 'api/task/view',
                 'PATCH api/tasks/<id:\d+>' => 'api/task/update',
                 'DELETE api/tasks/<id:\d+>' => 'api/task/delete',
+                'POST api/tasks/<id:\d+>/mark' => 'api/task/mark',
 
-                // TODO: task mark, habits, admin users
+                // TODO: habits, admin users
             ],
         ],
     ],
