@@ -12,6 +12,11 @@
 - `GET /api/categories/{id}`
 - `PATCH /api/categories/{id}`
 - `DELETE /api/categories/{id}`
+- `GET /api/tasks`
+- `POST /api/tasks`
+- `GET /api/tasks/{id}`
+- `PATCH /api/tasks/{id}`
+- `DELETE /api/tasks/{id}`
 
 ## Файлы
 
@@ -47,6 +52,7 @@
 | `userId` | ID текущего пользователя |
 | `regUsername` / `regEmail` / `regPassword` | Данные тестового пользователя (генерируются в Register - success) |
 | `categoryId` | ID созданной категории (ставится в Create category - success) |
+| `taskId` | ID созданной задачи (ставится в Create task - success) |
 
 ## Примечания
 

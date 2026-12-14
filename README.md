@@ -58,6 +58,11 @@ web/                    публичная точка входа (index.php, .ht
 | `GET` | `/api/categories/{id}` | Bearer | 200 | Получение категории по ID |
 | `PATCH` | `/api/categories/{id}` | Bearer | 200 | Изменение категории |
 | `DELETE` | `/api/categories/{id}` | Bearer | 200 | Удаление категории |
+| `GET` | `/api/tasks` | Bearer | 200 | Список задач (фильтры `status`, `category_id`) |
+| `POST` | `/api/tasks` | Bearer | 201 | Создание задачи |
+| `GET` | `/api/tasks/{id}` | Bearer | 200 | Получение задачи по ID |
+| `PATCH` | `/api/tasks/{id}` | Bearer | 200 | Изменение задачи |
+| `DELETE` | `/api/tasks/{id}` | Bearer | 200 | Удаление задачи |
 
 > Примечание: статусы успешных ответов указаны по текущей реализации API (`201` для register/login).
 
@@ -357,6 +362,87 @@ Authorization: Bearer <token>
 - `401` — пользователь не авторизован.
 - `403` — категория принадлежит другому пользователю.
 - `404` — категория не найдена.
+
+---
+
+### POST `/api/tasks`
+
+Создание задачи.
+
+**Тело запроса**
+```json
+{
+  "title": "Сдать отчёт",
+  "description": "Подготовить PDF",
+  "due_date": "2026-12-20 18:00:00",
+  "priority": "high",
+  "category_id": 1
+}
+```
+
+**Поля**
+- `title` — обязательное, строка.
+- `description` — обязательное, строка.
+- `due_date` — обязательное, дата/время.
+- `priority` — необязательное, `low|medium|high` (по умолчанию `low`).
+- `category_id` — необязательное, ID своей категории или `null`.
+
+**Успешный ответ** — `201 Created` (объект задачи).
+
+**Ошибки**
+- `401` — не авторизован.
+- `422` — ошибка валидации (`errors.title`, `errors.description`, `errors.due_date`, `errors.priority`, `errors.category_id`).
+
+---
+
+### GET `/api/tasks`
+
+Список задач текущего пользователя.
+
+**Query-параметры (опционально)**
+- `status` — `active` или `completed`
+- `category_id` — ID категории
+
+Пример: `/api/tasks?status=active&category_id=1`
+
+**Успешный ответ** — `200 OK` (массив задач).
+
+---
+
+### GET `/api/tasks/{id}`
+
+Получение задачи по ID. Доступ: владелец или админ.
+
+**Ошибки:** `401`, `403`, `404`.
+
+---
+
+### PATCH `/api/tasks/{id}`
+
+Частичное обновление задачи. Доступ: владелец или админ.
+
+Можно передавать: `title`, `description`, `due_date`, `priority`, `category_id`, `status`.
+
+При `status=completed` устанавливается `completed_at`; при `status=active` — `completed_at=null`.
+
+**Успешный ответ** — `200 OK` (объект задачи).
+
+**Ошибки:** `401`, `403`, `404`, `422` (в т.ч. `errors.request`, если нет данных для обновления).
+
+---
+
+### DELETE `/api/tasks/{id}`
+
+Удаление задачи. Доступ: владелец или админ.
+
+**Успешный ответ** — `200 OK`
+```json
+{
+  "message": "Задача удалена"
+}
+```
+
+**Ошибки:** `401`, `403`, `404`.
 
 ## Postman
 

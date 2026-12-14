@@ -70,7 +70,13 @@ $config = [
                 'PATCH api/categories/<id:\d+>' => 'api/category/update',
                 'DELETE api/categories/<id:\d+>' => 'api/category/delete',
 
-                // TODO: tasks, habits, admin users
+                'GET api/tasks' => 'api/task/index',
+                'POST api/tasks' => 'api/task/create',
+                'GET api/tasks/<id:\d+>' => 'api/task/view',
+                'PATCH api/tasks/<id:\d+>' => 'api/task/update',
+                'DELETE api/tasks/<id:\d+>' => 'api/task/delete',
+
+                // TODO: task mark, habits, admin users
             ],
         ],
     ],
