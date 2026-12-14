@@ -32,15 +32,20 @@ class Habit extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['user_id', 'title', 'description'], 'required'],
+            [['title', 'description'], 'required', 'message' => 'Укажите значение.'],
+            [['user_id'], 'required'],
+            [['title', 'description', 'days_of_week'], 'trim'],
             [['user_id', 'category_id'], 'integer'],
             [['description', 'frequency'], 'string'],
             [['created_at'], 'safe'],
             [['title', 'days_of_week'], 'string', 'max' => 255],
-            [['frequency'], 'in', 'range' => [self::FREQUENCY_DAILY, self::FREQUENCY_WEEKLY, self::FREQUENCY_SPECIFIC_DAYS]],
+            [['frequency'], 'in', 'range' => [self::FREQUENCY_DAILY, self::FREQUENCY_WEEKLY, self::FREQUENCY_SPECIFIC_DAYS], 'message' => 'Недопустимое значение частоты.'],
             [['frequency'], 'default', 'value' => self::FREQUENCY_DAILY],
             [['category_id', 'days_of_week'], 'default', 'value' => null],
-            [['category_id'], 'exist', 'skipOnError' => true, 'targetClass' => Category::class, 'targetAttribute' => ['category_id' => 'id']],
+            [['days_of_week'], 'required', 'when' => function (self $model) {
+                return $model->frequency === self::FREQUENCY_SPECIFIC_DAYS;
+            }, 'whenClient' => "function () { return false; }", 'message' => 'Укажите дни недели.'],
+            [['category_id'], 'exist', 'skipOnError' => true, 'targetClass' => Category::class, 'targetAttribute' => ['category_id' => 'id'], 'message' => 'Категория не найдена.'],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
         ];
     }

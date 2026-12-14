@@ -77,7 +77,13 @@ $config = [
                 'DELETE api/tasks/<id:\d+>' => 'api/task/delete',
                 'POST api/tasks/<id:\d+>/mark' => 'api/task/mark',
 
-                // TODO: habits, admin users
+                'GET api/habits' => 'api/habit/index',
+                'POST api/habits' => 'api/habit/create',
+                'GET api/habits/<id:\d+>' => 'api/habit/view',
+                'PATCH api/habits/<id:\d+>' => 'api/habit/update',
+                'DELETE api/habits/<id:\d+>' => 'api/habit/delete',
+
+                // TODO: habit mark/stats, admin users
             ],
         ],
     ],

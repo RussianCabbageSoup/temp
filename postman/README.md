@@ -18,6 +18,11 @@
 - `PATCH /api/tasks/{id}`
 - `DELETE /api/tasks/{id}`
 - `POST /api/tasks/{id}/mark`
+- `GET /api/habits`
+- `POST /api/habits`
+- `GET /api/habits/{id}`
+- `PATCH /api/habits/{id}`
+- `DELETE /api/habits/{id}`
 
 ## Файлы
 
@@ -54,6 +59,7 @@
 | `regUsername` / `regEmail` / `regPassword` | Данные тестового пользователя (генерируются в Register - success) |
 | `categoryId` | ID созданной категории (ставится в Create category - success) |
 | `taskId` | ID созданной задачи (ставится в Create task - success) |
+| `habitId` | ID созданной привычки (ставится в Create habit - success) |
 
 ## Примечания
 
