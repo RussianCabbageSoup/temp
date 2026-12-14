@@ -1,0 +1,72 @@
+﻿<?php
+
+$params = require __DIR__ . '/params.php';
+$db = require __DIR__ . '/db.php';
+
+$config = [
+    'id' => 'habits-api',
+    'basePath' => dirname(__DIR__),
+    'language' => 'ru-RU',
+    'bootstrap' => ['log'],
+    'aliases' => [
+        '@bower' => '@vendor/bower-asset',
+        '@npm'   => '@vendor/npm-asset',
+    ],
+    'modules' => [
+        'api' => [
+            'class' => app\modules\api\Module::class,
+        ],
+    ],
+    'components' => [
+        'request' => [
+            'cookieValidationKey' => 'change-me',
+            'enableCsrfValidation' => false,
+            'parsers' => [
+                'application/json' => yii\web\JsonParser::class,
+            ],
+        ],
+        'response' => [
+            'class' => yii\web\Response::class,
+            'format' => yii\web\Response::FORMAT_JSON,
+        ],
+        'cache' => [
+            'class' => 'yii\caching\FileCache',
+        ],
+        'user' => [
+            'identityClass' => app\models\User::class,
+            'enableAutoLogin' => false,
+            'enableSession' => false,
+        ],
+        'errorHandler' => [
+            'class' => app\modules\api\components\JsonErrorHandler::class,
+        ],
+        'log' => [
+            'traceLevel' => YII_DEBUG ? 3 : 0,
+            'targets' => [
+                [
+                    'class' => 'yii\log\FileTarget',
+                    'levels' => ['error', 'warning'],
+                ],
+            ],
+        ],
+        'db' => $db,
+        'urlManager' => [
+            'enablePrettyUrl' => true,
+            'showScriptName' => false,
+            'enableStrictParsing' => true,
+            'rules' => [
+                '' => 'api/health/index',
+                'GET api/health' => 'api/health/index',
+
+                'POST api/register' => 'api/auth/register',
+                'POST api/login' => 'api/auth/login',
+                'POST api/logout' => 'api/auth/logout',
+
+                // TODO: profile, tasks, habits, categories, admin users
+            ],
+        ],
+    ],
+    'params' => $params,
+];
+
+return $config;
