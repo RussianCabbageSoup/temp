@@ -13,7 +13,7 @@ trait RoleGuardTrait
         $identity = Yii::$app->user->identity;
 
         if (!$identity instanceof User) {
-            throw new ApiException(401, 'Unauthorized');
+            throw new ApiException(401, 'Не авторизован');
         }
 
         return $identity;
@@ -29,8 +29,8 @@ trait RoleGuardTrait
             }
         }
 
-        throw new ApiException(403, 'Forbidden', [
-            'role' => ['Required role: ' . implode(' or ', $roles)],
+        throw new ApiException(403, 'Доступ запрещён', [
+            'role' => ['Требуемая роль: ' . implode(' или ', $roles)],
         ]);
     }
 }

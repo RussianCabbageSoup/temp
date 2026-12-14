@@ -38,12 +38,12 @@ class AuthController extends Controller
 
         $user = $form->signup();
         if ($user === null) {
-            throw new ApiException(422, 'Validation error', $form->getErrors());
+            throw new ApiException(422, 'Ошибка валидации', $form->getErrors());
         }
 
         Yii::$app->response->setStatusCode(201);
         return [
-            'message' => 'User registered',
+            'message' => 'Пользователь зарегистрирован',
             'user' => [
                 'id' => (int) $user->id,
                 'username' => $user->username,
@@ -60,9 +60,9 @@ class AuthController extends Controller
         if (!$form->validate()) {
             $errors = $form->getErrors();
             if (isset($errors['password'])) {
-                throw new ApiException(401, 'Invalid email or password');
+                throw new ApiException(401, 'Неверный email или пароль');
             }
-            throw new ApiException(422, 'Validation error', $errors);
+            throw new ApiException(422, 'Ошибка валидации', $errors);
         }
 
         /** @var User $user */
@@ -80,7 +80,7 @@ class AuthController extends Controller
         $authToken->expires_at = $expiresAt;
 
         if (!$authToken->save()) {
-            throw new ApiException(500, 'Unable to create auth token', $authToken->getErrors());
+            throw new ApiException(500, 'Не удалось создать токен авторизации', $authToken->getErrors());
         }
 
         Yii::$app->response->setStatusCode(201);
@@ -99,7 +99,7 @@ class AuthController extends Controller
     {
         $header = (string) Yii::$app->request->getHeaders()->get('Authorization', '');
         if (!preg_match('/^Bearer\s+(.+)$/i', $header, $m)) {
-            throw new ApiException(401, 'Unauthorized');
+            throw new ApiException(401, 'Не авторизован');
         }
 
         $token = trim($m[1]);

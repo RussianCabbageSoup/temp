@@ -28,7 +28,7 @@ class JsonErrorHandler extends ErrorHandler
 
         if ($exception instanceof NotFoundHttpException) {
             $request = Yii::$app->getRequest();
-            $text = $request->getMethod() . ' ' . $request->getUrl() . ' is not found';
+            $text = $request->getMethod() . ' ' . $request->getUrl() . ' не найден';
             $message = $text;
             $errors  = ['route' => [$text]];
         }
@@ -42,7 +42,7 @@ class JsonErrorHandler extends ErrorHandler
 
         // не раскрывать внутренние детали в проде
         if (!YII_DEBUG && !($exception instanceof HttpException) && !($exception instanceof UserException)) {
-            $message = 'Internal server error';
+            $message = 'Внутренняя ошибка сервера';
             $errors = [];
         }
 
@@ -62,15 +62,15 @@ class JsonErrorHandler extends ErrorHandler
     private function messageFor(int $status): string
     {
         $map = [
-            400 => 'Bad Request',
-            401 => 'Unauthorized',
-            403 => 'Forbidden',
-            404 => 'Not found',
-            405 => 'Method Not Allowed',
-            422 => 'Validation error',
-            500 => 'Internal server error',
+            400 => 'Некорректный запрос',
+            401 => 'Не авторизован',
+            403 => 'Доступ запрещён',
+            404 => 'Не найдено',
+            405 => 'Метод не поддерживается',
+            422 => 'Ошибка валидации',
+            500 => 'Внутренняя ошибка сервера',
         ];
 
-        return $map[$status] ?? 'Error';
+        return $map[$status] ?? 'Ошибка';
     }
 }
