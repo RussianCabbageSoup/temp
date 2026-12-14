@@ -24,10 +24,12 @@ class Category extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['user_id', 'name'], 'required'],
+            [['name'], 'required', 'message' => 'Укажите название категории.'],
+            [['user_id'], 'required'],
+            [['name'], 'trim'],
             [['user_id'], 'integer'],
             [['created_at'], 'safe'],
-            [['name'], 'string', 'max' => 255],
+            [['name'], 'string', 'min' => 1, 'max' => 255, 'tooShort' => 'Укажите название категории.', 'tooLong' => 'Название категории должно содержать не более 255 символов.'],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
         ];
     }

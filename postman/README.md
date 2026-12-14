@@ -7,6 +7,11 @@
 - `POST /api/logout`
 - `GET /api/profile`
 - `PATCH /api/profile`
+- `GET /api/categories`
+- `POST /api/categories`
+- `GET /api/categories/{id}`
+- `PATCH /api/categories/{id}`
+- `DELETE /api/categories/{id}`
 
 ## Файлы
 
@@ -41,6 +46,7 @@
 | `token` | Bearer token (ставится при Login, очищается при Logout) |
 | `userId` | ID текущего пользователя |
 | `regUsername` / `regEmail` / `regPassword` | Данные тестового пользователя (генерируются в Register - success) |
+| `categoryId` | ID созданной категории (ставится в Create category - success) |
 
 ## Примечания
 

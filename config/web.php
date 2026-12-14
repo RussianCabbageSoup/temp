@@ -64,7 +64,13 @@ $config = [
                 'GET api/profile' => 'api/profile/view',
                 'PATCH api/profile' => 'api/profile/update',
 
-                // TODO: profile, tasks, habits, categories, admin users
+                'GET api/categories' => 'api/category/index',
+                'POST api/categories' => 'api/category/create',
+                'GET api/categories/<id:\d+>' => 'api/category/view',
+                'PATCH api/categories/<id:\d+>' => 'api/category/update',
+                'DELETE api/categories/<id:\d+>' => 'api/category/delete',
+
+                // TODO: tasks, habits, admin users
             ],
         ],
     ],
