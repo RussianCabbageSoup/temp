@@ -17,11 +17,13 @@ class SignupForm extends Model
             [['username', 'email', 'password'], 'required'],
             ['username', 'trim'],
             ['username', 'string', 'max' => 255],
+            ['username', 'match', 'pattern' => '/^[A-Za-z]+$/', 'message' => 'Username may contain only Latin letters.'],
             ['username', 'unique', 'targetClass' => User::class, 'targetAttribute' => 'username'],
             ['email', 'trim'],
             ['email', 'email'],
             ['email', 'unique', 'targetClass' => User::class, 'targetAttribute' => 'email'],
             ['password', 'string', 'min' => 6],
+            ['password', 'match', 'pattern' => '/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]+$/', 'message' => 'Password must contain only Latin letters and digits, and include at least one letter and one digit.'],
         ];
     }
 
