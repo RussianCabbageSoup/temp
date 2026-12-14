@@ -58,7 +58,7 @@ web/                    публичная точка входа (index.php, .ht
 | `GET` | `/api/categories/{id}` | Bearer | 200 | Получение категории по ID |
 | `PATCH` | `/api/categories/{id}` | Bearer | 200 | Изменение категории |
 | `DELETE` | `/api/categories/{id}` | Bearer | 200 | Удаление категории |
-| `GET` | `/api/tasks` | Bearer | 200 | Список задач (фильтры `status`, `category_id`) |
+| `GET` | `/api/tasks` | Bearer | 200 | Список задач (фильтры `status`, `category_id`, `priority`, `due_date`) |
 | `POST` | `/api/tasks` | Bearer | 201 | Создание задачи |
 | `GET` | `/api/tasks/{id}` | Bearer | 200 | Получение задачи по ID |
 | `PATCH` | `/api/tasks/{id}` | Bearer | 200 | Изменение задачи |
@@ -90,7 +90,7 @@ web/                    публичная точка входа (index.php, .ht
 ```
 
 **Правила валидации**
-- `username` — обязательное, строка, только латинские буквы (`A-Z`, `a-z`), уникальное.
+- `username` — обязательное, строка, только латинские буквы и цифры (`A-Z`, `a-z`, `0-9`), уникальное.
 - `email` — обязательное, корректный email, уникальное.
 - `password` — обязательное, строка не менее 6 символов, только латинские буквы и цифры, должна содержать хотя бы одну букву и одну цифру.
 
@@ -208,7 +208,7 @@ Authorization: Bearer <token>
 
 **Правила валидации**
 - `currentPassword` — обязательное при любом изменении, должен совпадать с текущим паролем.
-- `username` — только латинские буквы (`A-Z`, `a-z`), уникальное.
+- `username` — только латинские буквы и цифры (`A-Z`, `a-z`, `0-9`), уникальное.
 - `email` — корректный email, уникальный.
 - `newPassword` — не менее 6 символов, только латинские буквы и цифры, минимум 1 буква и 1 цифра.
 
@@ -410,10 +410,18 @@ Authorization: Bearer <token>
 **Query-параметры (опционально)**
 - `status` — `active` или `completed`
 - `category_id` — ID категории
+- `priority` — `low`, `medium` или `high`
+- `due_date` — точная дата в формате `YYYY-MM-DD`
 
-Пример: `/api/tasks?status=active&category_id=1`
+Параметры можно комбинировать.
+
+Пример: `/api/tasks?status=active&category_id=1&priority=high&due_date=2026-12-20`
 
 **Успешный ответ** — `200 OK` (массив задач).
+
+**Ошибки**
+- `401` — пользователь не авторизован.
+- `422` — ошибка валидации фильтров (`errors.status`, `errors.category_id`, `errors.priority`, `errors.due_date`).
 
 ---
 

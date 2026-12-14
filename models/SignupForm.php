@@ -17,7 +17,7 @@ class SignupForm extends Model
             [['username', 'email', 'password'], 'required'],
             ['username', 'trim'],
             ['username', 'string', 'max' => 255],
-            ['username', 'match', 'pattern' => '/^[A-Za-z]+$/', 'message' => 'Имя пользователя может содержать только латинские буквы.'],
+            ['username', 'match', 'pattern' => '/^[A-Za-z0-9]+$/', 'message' => 'Имя пользователя может содержать только латинские буквы и цифры.'],
             ['username', 'unique', 'targetClass' => User::class, 'targetAttribute' => 'username'],
             ['email', 'trim'],
             ['email', 'email'],

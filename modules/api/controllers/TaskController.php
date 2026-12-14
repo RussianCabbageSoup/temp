@@ -55,6 +55,33 @@ class TaskController extends Controller
             $query->andWhere(['category_id' => (int) $categoryId]);
         }
 
+        $priority = Yii::$app->request->getQueryParam('priority');
+        if ($priority !== null && $priority !== '') {
+            if (!in_array($priority, [Task::PRIORITY_LOW, Task::PRIORITY_MEDIUM, Task::PRIORITY_HIGH], true)) {
+                throw new ApiException(422, 'Ошибка валидации', [
+                    'priority' => ['Недопустимое значение приоритета.'],
+                ]);
+            }
+            $query->andWhere(['priority' => $priority]);
+        }
+
+        $dueDate = Yii::$app->request->getQueryParam('due_date');
+        if ($dueDate !== null && $dueDate !== '') {
+            if (!is_string($dueDate) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $dueDate)) {
+                throw new ApiException(422, 'Ошибка валидации', [
+                    'due_date' => ['Некорректная дата. Используйте формат YYYY-MM-DD.'],
+                ]);
+            }
+            [$y, $m, $d] = array_map('intval', explode('-', $dueDate));
+            if (!checkdate($m, $d, $y)) {
+                throw new ApiException(422, 'Ошибка валидации', [
+                    'due_date' => ['Некорректная дата.'],
+                ]);
+            }
+            $normalizedDate = sprintf('%04d-%02d-%02d', $y, $m, $d);
+            $query->andWhere(new \yii\db\Expression('DATE([[due_date]]) = :due_date', [':due_date' => $normalizedDate]));
+        }
+
         $tasks = $query->orderBy(['id' => SORT_ASC])->all();
 
         return array_map(function (Task $task) {

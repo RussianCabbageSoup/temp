@@ -44,7 +44,7 @@ class ProfileUpdateForm extends Model
             [['username', 'email', 'currentPassword', 'newPassword'], 'trim'],
 
             ['username', 'string', 'min' => 1, 'max' => 255, 'tooShort' => 'Укажите имя пользователя.', 'skipOnEmpty' => false, 'when' => function ($model) { return $model->isProvided('username'); }],
-            ['username', 'match', 'pattern' => '/^[A-Za-z]+$/', 'message' => 'Имя пользователя может содержать только латинские буквы.', 'when' => function ($model) { return $model->isProvided('username'); }],
+            ['username', 'match', 'pattern' => '/^[A-Za-z0-9]+$/', 'message' => 'Имя пользователя может содержать только латинские буквы и цифры.', 'when' => function ($model) { return $model->isProvided('username'); }],
             ['username', 'unique', 'targetClass' => User::class, 'targetAttribute' => 'username', 'filter' => function ($query) {
                 $query->andWhere(['not', ['id' => $this->user->id]]);
             }, 'when' => function ($model) { return $model->isProvided('username') && $model->username !== ''; }],
