@@ -62,6 +62,7 @@ $config = [
                 'POST api/logout' => 'api/auth/logout',
 
                 'GET api/profile' => 'api/profile/view',
+                'PATCH api/profile' => 'api/profile/update',
 
                 // TODO: profile, tasks, habits, categories, admin users
             ],

@@ -6,6 +6,7 @@
 - `POST /api/login`
 - `POST /api/logout`
 - `GET /api/profile`
+- `PATCH /api/profile`
 
 ## Файлы
 

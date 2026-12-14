@@ -52,6 +52,7 @@ web/                    публичная точка входа (index.php, .ht
 | `POST` | `/api/login` | нет | 201 | Вход, выдача токена |
 | `POST` | `/api/logout` | Bearer | 204 | Выход, инвалидация токена |
 | `GET` | `/api/profile` | Bearer | 200 | Профиль текущего пользователя |
+| `PATCH` | `/api/profile` | Bearer | 200 | Обновление профиля |
 
 > Примечание: статусы успешных ответов указаны по текущей реализации API (`201` для register/login).
 
@@ -165,6 +166,50 @@ Authorization: Bearer <token>
 
 **Ошибки**
 - `401` — пользователь не авторизован (нет токена, токен недействителен или истёк).
+
+---
+
+### PATCH `/api/profile`
+
+Обновление профиля текущего пользователя. Для любого изменения требуется `currentPassword`.
+
+**Заголовки**
+```text
+Authorization: Bearer <token>
+```
+
+**Тело запроса** (передаются только изменяемые поля)
+```json
+{
+  "username": "newname",
+  "email": "new@example.com",
+  "currentPassword": "OldPass123",
+  "newPassword": "NewPass123"
+}
+```
+
+**Правила валидации**
+- `currentPassword` — обязательное при любом изменении, должен совпадать с текущим паролем.
+- `username` — только латинские буквы (`A-Z`, `a-z`), уникальное.
+- `email` — корректный email, уникальный.
+- `newPassword` — не менее 6 символов, только латинские буквы и цифры, минимум 1 буква и 1 цифра.
+
+Если не передано ни одного поля для изменения — ошибка валидации.
+
+**Успешный ответ** — `200 OK`
+```json
+{
+  "id": 1,
+  "username": "newname",
+  "email": "new@example.com",
+  "is_admin": 0,
+  "created_at": "2026-12-14 13:08:12"
+}
+```
+
+**Ошибки**
+- `401` — пользователь не авторизован.
+- `422` — ошибка валидации (`errors.username`, `errors.email`, `errors.currentPassword`, `errors.newPassword`, `errors.request`).
 
 ## Postman
 
