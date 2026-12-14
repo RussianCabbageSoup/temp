@@ -23,6 +23,8 @@
 - `GET /api/habits/{id}`
 - `PATCH /api/habits/{id}`
 - `DELETE /api/habits/{id}`
+- `POST /api/habits/{id}/mark`
+- `GET /api/habits/{id}/stats`
 
 ## Файлы
 

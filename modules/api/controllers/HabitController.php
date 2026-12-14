@@ -4,9 +4,11 @@ namespace app\modules\api\controllers;
 
 use app\models\Category;
 use app\models\Habit;
+use app\models\HabitMark;
 use app\modules\api\components\RoleGuardTrait;
 use app\modules\api\exceptions\ApiException;
 use Yii;
+use yii\db\IntegrityException;
 use yii\filters\auth\CompositeAuth;
 use yii\filters\auth\HttpBearerAuth;
 use yii\rest\Controller;
@@ -153,6 +155,114 @@ class HabitController extends Controller
         ];
     }
 
+    public function actionMark($id)
+    {
+        $habit = $this->findHabit((int) $id);
+        $this->assertCanAccess($habit);
+
+        $markDate = date('Y-m-d');
+
+        $existing = HabitMark::findOne([
+            'habit_id' => $habit->id,
+            'mark_date' => $markDate,
+        ]);
+
+        if ($existing !== null) {
+            return [
+                'message' => 'Привычка уже отмечена за эту дату',
+                'mark' => $this->serializeMark($existing),
+            ];
+        }
+
+        $mark = new HabitMark();
+        $mark->habit_id = (int) $habit->id;
+        $mark->mark_date = $markDate;
+
+        try {
+            if (!$mark->save()) {
+                throw new ApiException(422, 'Ошибка валидации', $mark->getErrors());
+            }
+        } catch (IntegrityException $e) {
+            $existing = HabitMark::findOne([
+                'habit_id' => $habit->id,
+                'mark_date' => $markDate,
+            ]);
+            if ($existing !== null) {
+                return [
+                    'message' => 'Привычка уже отмечена за эту дату',
+                    'mark' => $this->serializeMark($existing),
+                ];
+            }
+            throw $e;
+        }
+
+        $mark->refresh();
+        Yii::$app->response->setStatusCode(201);
+
+        return [
+            'message' => 'Привычка отмечена',
+            'mark' => $this->serializeMark($mark),
+        ];
+    }
+
+    public function actionStats($id)
+    {
+        $habit = $this->findHabit((int) $id);
+        $this->assertCanAccess($habit);
+
+        $month = Yii::$app->request->getQueryParam('month', date('Y-m'));
+        if (!is_string($month) || !preg_match('/^\d{4}-\d{2}$/', $month)) {
+            throw new ApiException(422, 'Ошибка валидации', [
+                'month' => ['Некорректный формат месяца. Используйте YYYY-MM.'],
+            ]);
+        }
+
+        [$year, $monthNum] = array_map('intval', explode('-', $month));
+        if ($monthNum < 1 || $monthNum > 12) {
+            throw new ApiException(422, 'Ошибка валидации', [
+                'month' => ['Некорректный месяц.'],
+            ]);
+        }
+
+        $daysInMonth = cal_days_in_month(CAL_GREGORIAN, $monthNum, $year);
+        $start = sprintf('%04d-%02d-01', $year, $monthNum);
+        $end = sprintf('%04d-%02d-%02d', $year, $monthNum, $daysInMonth);
+
+        $markedCount = (int) HabitMark::find()
+            ->where(['habit_id' => $habit->id])
+            ->andWhere(['between', 'mark_date', $start, $end])
+            ->count();
+
+        $percent = $daysInMonth > 0 ? round(($markedCount / $daysInMonth) * 100, 2) : 0.0;
+
+        return [
+            'habit_id' => (int) $habit->id,
+            'month' => sprintf('%04d-%02d', $year, $monthNum),
+            'frequency' => $habit->frequency,
+            'days_in_month' => $daysInMonth,
+            'marked_count' => $markedCount,
+            'completion_percent' => $percent,
+        ];
+    }
+
+    private function normalizeDate($value, string $field): string
+    {
+        if (!is_string($value) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
+            throw new ApiException(422, 'Ошибка валидации', [
+                $field => ['Некорректная дата. Используйте формат YYYY-MM-DD.'],
+            ]);
+        }
+
+        [$y, $m, $d] = array_map('intval', explode('-', $value));
+        if (!checkdate($m, $d, $y)) {
+            throw new ApiException(422, 'Ошибка валидации', [
+                $field => ['Некорректная дата.'],
+            ]);
+        }
+
+        return sprintf('%04d-%02d-%02d', $y, $m, $d);
+    }
+
     private function normalizeHabit(Habit $habit): void
     {
         if (is_string($habit->days_of_week)) {
@@ -227,6 +337,21 @@ class HabitController extends Controller
             'frequency' => $habit->frequency,
             'days_of_week' => $habit->days_of_week,
             'created_at' => $habit->created_at,
+        ];
+    }
+
+    private function serializeMark(HabitMark $mark): array
+    {
+        $markDate = $mark->mark_date;
+        if (is_string($markDate) && strlen($markDate) >= 10) {
+            $markDate = substr($markDate, 0, 10);
+        }
+
+        return [
+            'id' => (int) $mark->id,
+            'habit_id' => (int) $mark->habit_id,
+            'mark_date' => $markDate,
+            'created_at' => $mark->created_at,
         ];
     }
 }
