@@ -17,10 +17,10 @@ class SignupForm extends Model
             [['username', 'email', 'password'], 'required'],
             ['username', 'trim'],
             ['username', 'string', 'max' => 255],
-            ['username', 'unique', 'targetClass' => User::class],
+            ['username', 'unique', 'targetClass' => User::class, 'targetAttribute' => 'username'],
             ['email', 'trim'],
             ['email', 'email'],
-            ['email', 'unique', 'targetClass' => User::class],
+            ['email', 'unique', 'targetClass' => User::class, 'targetAttribute' => 'email'],
             ['password', 'string', 'min' => 6],
         ];
     }
@@ -34,8 +34,8 @@ class SignupForm extends Model
         $user = new User();
         $user->username = $this->username;
         $user->email = $this->email;
-        $user->password = Yii::$app->security->generatePasswordHash($this->password);
-        $user->isConfirmedEmail = 0;
+        $user->password_hash = Yii::$app->security->generatePasswordHash($this->password);
+        $user->is_admin = 0;
 
         if (!$user->save()) {
             $this->addErrors($user->getErrors());

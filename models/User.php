@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 namespace app\models;
 
@@ -6,13 +6,19 @@ use app\utils\Helpers;
 use Yii;
 
 /**
- * User model (skeleton for habits API).
+ * This is the model class for table "user".
  *
  * @property int $id
  * @property string $username
  * @property string $email
- * @property string $password
- * @property string $createdAt
+ * @property string $password_hash
+ * @property int $is_admin
+ * @property string $created_at
+ *
+ * @property AuthToken[] $authTokens
+ * @property Category[] $categories
+ * @property Habit[] $habits
+ * @property Task[] $tasks
  */
 class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
 {
@@ -24,11 +30,14 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
     public function rules()
     {
         return [
-            [['username', 'email', 'password'], 'required'],
-            [['createdAt'], 'safe'],
-            [['username', 'email', 'password'], 'string', 'max' => 255],
+            [['username', 'email', 'password_hash'], 'required'],
+            [['is_admin'], 'integer'],
+            [['is_admin'], 'default', 'value' => 0],
+            [['created_at'], 'safe'],
+            [['username', 'email', 'password_hash'], 'string', 'max' => 255],
             [['username'], 'unique'],
             [['email'], 'unique'],
+            ['email', 'email'],
         ];
     }
 
@@ -38,14 +47,30 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
             'id' => 'ID',
             'username' => 'Username',
             'email' => 'Email',
-            'password' => 'Password',
-            'createdAt' => 'Created At',
+            'password_hash' => 'Password Hash',
+            'is_admin' => 'Is Admin',
+            'created_at' => 'Created At',
         ];
     }
 
     public function getAuthTokens()
     {
-        return $this->hasMany(AuthToken::class, ['userId' => 'id']);
+        return $this->hasMany(AuthToken::class, ['user_id' => 'id']);
+    }
+
+    public function getCategories()
+    {
+        return $this->hasMany(Category::class, ['user_id' => 'id']);
+    }
+
+    public function getHabits()
+    {
+        return $this->hasMany(Habit::class, ['user_id' => 'id']);
+    }
+
+    public function getTasks()
+    {
+        return $this->hasMany(Task::class, ['user_id' => 'id']);
     }
 
     public static function findIdentity($id)
@@ -61,8 +86,8 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
         }
 
         $authToken = AuthToken::find()
-            ->where(['token' => Helpers::hashToken($token)])
-            ->andWhere(['>', 'expiresAt', date('Y-m-d H:i:s')])
+            ->where(['token_hash' => Helpers::hashToken($token)])
+            ->andWhere(['>', 'expires_at', date('Y-m-d H:i:s')])
             ->one();
 
         return $authToken ? $authToken->user : null;
@@ -75,7 +100,7 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
 
     public function getAuthKey()
     {
-        return hash_hmac('sha256', (string) $this->id, $this->password);
+        return hash_hmac('sha256', (string) $this->id, $this->password_hash);
     }
 
     public function validateAuthKey($authKey)
@@ -92,6 +117,6 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
 
     public function validatePassword($password)
     {
-        return Yii::$app->security->validatePassword($password, $this->password);
+        return Yii::$app->security->validatePassword($password, $this->password_hash);
     }
 }

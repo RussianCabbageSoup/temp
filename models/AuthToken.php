@@ -2,65 +2,48 @@
 
 namespace app\models;
 
-use Yii;
-
 /**
  * This is the model class for table "auth_token".
  *
  * @property int $id
- * @property int $userId
- * @property string $token
- * @property string $expiresAt
+ * @property int $user_id
+ * @property string $token_hash
+ * @property string $expires_at
+ * @property string $created_at
  *
  * @property User $user
  */
 class AuthToken extends \yii\db\ActiveRecord
 {
-
-
-    /**
-     * {@inheritdoc}
-     */
     public static function tableName()
     {
         return 'auth_token';
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function rules()
     {
         return [
-            [['userId', 'token', 'expiresAt'], 'required'],
-            [['userId'], 'integer'],
-            [['expiresAt'], 'safe'],
-            [['token'], 'string', 'max' => 255],
-            [['userId'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['userId' => 'id']],
+            [['user_id', 'token_hash', 'expires_at'], 'required'],
+            [['user_id'], 'integer'],
+            [['expires_at', 'created_at'], 'safe'],
+            [['token_hash'], 'string', 'max' => 255],
+            [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
         ];
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function attributeLabels()
     {
         return [
             'id' => 'ID',
-            'userId' => 'User ID',
-            'token' => 'Token',
-            'expiresAt' => 'Expires At',
+            'user_id' => 'User ID',
+            'token_hash' => 'Token Hash',
+            'expires_at' => 'Expires At',
+            'created_at' => 'Created At',
         ];
     }
 
-    /**
-     * Gets query for [[User]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
     public function getUser()
     {
-        return $this->hasOne(User::class, ['id' => 'userId']);
+        return $this->hasOne(User::class, ['id' => 'user_id']);
     }
-
 }

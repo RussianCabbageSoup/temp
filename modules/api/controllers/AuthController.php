@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 namespace app\modules\api\controllers;
 
@@ -70,11 +70,14 @@ class AuthController extends Controller
         $rawToken = Yii::$app->security->generateRandomString(48);
         $expiresAt = date('Y-m-d H:i:s', time() + 30 * 24 * 3600);
 
-        // TODO: for the new TZ, update existing token on repeated login instead of inserting a new one.
-        $authToken = new AuthToken();
-        $authToken->userId = $user->id;
-        $authToken->token = Helpers::hashToken($rawToken);
-        $authToken->expiresAt = $expiresAt;
+        $authToken = AuthToken::findOne(['user_id' => $user->id]);
+        if ($authToken === null) {
+            $authToken = new AuthToken();
+            $authToken->user_id = $user->id;
+        }
+
+        $authToken->token_hash = Helpers::hashToken($rawToken);
+        $authToken->expires_at = $expiresAt;
 
         if (!$authToken->save()) {
             throw new ApiException(500, 'Unable to create auth token', $authToken->getErrors());
@@ -101,7 +104,7 @@ class AuthController extends Controller
 
         $token = trim($m[1]);
         if ($token !== '') {
-            AuthToken::deleteAll(['token' => Helpers::hashToken($token)]);
+            AuthToken::deleteAll(['token_hash' => Helpers::hashToken($token)]);
         }
 
         Yii::$app->response->setStatusCode(204);

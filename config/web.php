@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
@@ -56,7 +56,6 @@ $config = [
             'enableStrictParsing' => true,
             'rules' => [
                 '' => 'api/health/index',
-                'GET api/health' => 'api/health/index',
 
                 'POST api/register' => 'api/auth/register',
                 'POST api/login' => 'api/auth/login',
