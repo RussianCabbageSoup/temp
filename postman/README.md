@@ -1,0 +1,48 @@
+﻿# Habits API — Postman коллекция
+
+Коллекция покрывает **только реализованные** эндпоинты:
+
+- `POST /api/register`
+- `POST /api/login`
+- `POST /api/logout`
+- `GET /api/profile`
+
+## Файлы
+
+- `habits-api.postman_collection.json` — коллекция запросов + тесты.
+- `habits-api.postman_environment.json` — окружение (prod).
+
+## Импорт в Postman
+
+1. Postman → **Import** → перетащить оба JSON-файла.
+2. В правом верхнем углу выбрать окружение **Habits API - prod**.
+3. Проверить `baseUrl` (по умолчанию `https://opt1-belchenko.xn--80ahdri7a.site`).
+
+## Запуск
+
+### Вручную
+Запускать запросы по порядку внутри коллекции:
+1. `Auth / Register - success` (генерирует уникальные `username/email`, сохраняет их в переменные)
+2. `Auth / Login - success` (сохраняет `token`)
+3. Запросы `Profile/*`
+4. `Auth - Logout / Logout - success`
+
+### Collection Runner
+1. Открыть коллекцию → **Run collection**.
+2. Запустить папки в порядке: `Auth` → `Profile` → `Auth - Logout` (или всю коллекцию целиком — порядок уже правильный).
+3. Убедиться, что выбрано окружение **Habits API - prod**.
+
+## Переменные
+
+| Переменная | Назначение |
+|---|---|
+| `baseUrl` | Базовый URL API |
+| `token` | Bearer token (ставится при Login, очищается при Logout) |
+| `userId` | ID текущего пользователя |
+| `regUsername` / `regEmail` / `regPassword` | Данные тестового пользователя (генерируются в Register - success) |
+
+## Примечания
+
+- Тестовые данные для регистрации генерируются динамически (`test<letters>` + timestamp), чтобы прогон был повторяемым без ручной очистки БД.
+- Ожидаемые статус-коды соответствуют **текущему фактическому поведению** API: `201` для register/login, `204` для logout, `200` для profile. Если API будет приведён к таблице ответов из ТЗ (например `204` для register, `200` для login), нужно обновить assert'ы статусов в коллекции.
+- Коллекция рассчитана на HTTPS (HTTP редиректит на HTTPS; POST через HTTP ломает метод).
