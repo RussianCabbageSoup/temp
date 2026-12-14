@@ -25,6 +25,8 @@
 - `DELETE /api/habits/{id}`
 - `POST /api/habits/{id}/mark`
 - `GET /api/habits/{id}/stats`
+- `GET /api/admin/users`
+- `DELETE /api/admin/users/{id}`
 
 ## Файлы
 
@@ -62,6 +64,10 @@
 | `categoryId` | ID созданной категории (ставится в Create category - success) |
 | `taskId` | ID созданной задачи (ставится в Create task - success) |
 | `habitId` | ID созданной привычки (ставится в Create habit - success) |
+| `adminToken` | Токен администратора (ставится в Login as admin) |
+| `adminUserId` | ID администратора (ставится в Login as admin) |
+| `adminEmail` | Email администратора (по умолчанию `admin.belchenko@example.com`) |
+| `adminPassword` | Пароль администратора (по умолчанию `Admin12345`) |
 
 ## Примечания
 

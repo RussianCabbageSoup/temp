@@ -85,7 +85,8 @@ $config = [
                 'POST api/habits/<id:\d+>/mark' => 'api/habit/mark',
                 'GET api/habits/<id:\d+>/stats' => 'api/habit/stats',
 
-                // TODO: admin users
+                'GET api/admin/users' => 'api/admin-user/index',
+                'DELETE api/admin/users/<id:\d+>' => 'api/admin-user/delete',
             ],
         ],
     ],
