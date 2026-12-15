@@ -65,7 +65,11 @@
     },
     {
       "key": "adminPassword",
-      "value": "Admin12345"
+      "value": ""
+    },
+    {
+      "key": "invalidToken",
+      "value": ""
     }
   ],
   "item": [
@@ -1171,7 +1175,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "invalid-bearer-token",
+                  "value": "{{invalidToken}}",
                   "type": "string"
                 }
               ]
@@ -1253,7 +1257,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "invalid-bearer-token",
+                  "value": "{{invalidToken}}",
                   "type": "string"
                 }
               ]
