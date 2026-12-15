@@ -37,7 +37,7 @@
 
 1. Postman → **Import** → перетащить оба JSON-файла.
 2. В правом верхнем углу выбрать окружение **Habits API - prod**.
-3. Проверить `baseUrl` (по умолчанию `https://opt1-belchenko.xn--80ahdri7a.site`).
+3. Проверить `baseUrl` (по умолчанию `https://k-kusminova.xn--80ahdri7a.site`).
 
 ## Запуск
 
@@ -66,7 +66,7 @@
 | `habitId` | ID созданной привычки (ставится в Create habit - success) |
 | `adminToken` | Токен администратора (ставится в Login as admin) |
 | `adminUserId` | ID администратора (ставится в Login as admin) |
-| `adminEmail` | Email администратора (по умолчанию `admin.belchenko@example.com`) |
+| `adminEmail` | Email администратора (по умолчанию `admin@admin.admin`) |
 | `adminPassword` | Пароль администратора (по умолчанию `Admin12345`) |
 
 ## Примечания

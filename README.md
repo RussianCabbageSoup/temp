@@ -2,7 +2,7 @@
 
 REST API «Система планирования задач и формирования привычек» (учебный проект, ПКГХ 09.02.07).
 
-- **Базовый URL:** `https://opt1-belchenko.xn--80ahdri7a.site`
+- **Базовый URL:** `https://k-kusminova.xn--80ahdri7a.site`
 - **Формат обмена:** JSON (`Content-Type: application/json; charset=utf-8`)
 - **Авторизация:** `Authorization: Bearer <token>` (токен выдаётся при входе, действует 30 дней; при повторном входе токен обновляется)
 - **Кодировка/язык сообщений:** `ru-RU`
@@ -636,8 +636,8 @@ Authorization: Bearer <token>
 [
   {
     "id": 26,
-    "username": "adminbel",
-    "email": "admin.belchenko@example.com",
+    "username": "admin",
+    "email": "admin@admin.admin",
     "is_admin": 1,
     "created_at": "2026-12-14 15:56:16"
   }
