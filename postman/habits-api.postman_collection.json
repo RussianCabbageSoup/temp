@@ -1171,7 +1171,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "invalidtoken123",
+                  "value": "invalid-bearer-token",
                   "type": "string"
                 }
               ]
@@ -1253,7 +1253,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "invalidtoken123",
+                  "value": "invalid-bearer-token",
                   "type": "string"
                 }
               ]
